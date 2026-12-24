@@ -14,6 +14,7 @@ A Victoria 3 mod focused on historical simulation.
 | 玩家做什么，谁能做决定 | [整体设计](docs/GAME_DESIGN.md) · [人物与权力](docs/CHARACTER_SYSTEM.md) |
 | 如何判定历史偏离 | [历史约束](docs/HISTORICAL_CONSTRAINTS.md) |
 | 引擎可能支持什么，还要查什么 | [14 项技术预研](docs/TECHNICAL_FEASIBILITY.md) · [建议架构](docs/ARCHITECTURE.md) |
+| 本地游戏环境和加载验证 | [环境基线](docs/ENVIRONMENT_BASELINE.md) |
 | 下个原型和待定事项 | [路线图](docs/ROADMAP.md) · [开放问题](docs/OPEN_QUESTIONS.md) |
 | 开发规则和变更历史 | [协作规范](AGENTS.md) · [开发记录](docs/DEVELOPMENT_LOG.md) |
 
