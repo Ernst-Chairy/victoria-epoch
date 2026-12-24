@@ -1,5 +1,22 @@
 # 开发记录
 
+## 2026-12-24 · 本地 Mod 元数据结构核验
+
+- **依据**：制作人提供的 `test` 目录截图及上传的 `.metadata/metadata.json`。
+- **观察**：`test` 根目录仅显示 `.metadata` 文件夹；其中包含 `metadata.json`。JSON 的 `name` 为 `test`，ID、版本、支持游戏版本、简介为空字符串，标签和依赖关系为空数组，多人同步标记为 `true`。
+- **判断**：这符合 Victoria 3 启动器创建空 Mod 的常见元数据结构。Victoria 3 使用 `.metadata/metadata.json`；不应把其他 Paradox 游戏的根目录 `descriptor.mod` 要求套用过来。
+- **纠正**：先前环境文档和 README 中要求检查/保留本地 `descriptor.mod` 的表述不适用于 Victoria 3，已在本分支修正。仓库根部的 `descriptor.mod` 暂不作为本地 Mod 必需文件。
+- **状态**：元数据结构已确认；播放集识别、启用和游戏加载尚未实测。
+- **下一步**：在 Paradox Launcher 的 Mods / Playsets 中确认 `test` 是否可见，加入测试播放集并启用，启动游戏后提供主菜单版本/校验码和错误情况。
+
+## 2026-12-24 · 本地环境基线登记
+
+- **依据**：制作人确认游戏版本为 Victoria 3 1.15.3；原先报告本地空 Mod 目录只有一个空文件夹。
+- **证据状态更新**：现已取得截图和 `.metadata/metadata.json`，确认本地目录末端为 `mod/test`，且其根目录有 `.metadata/metadata.json`。游戏版本仍为制作人口述，主菜单版本/校验码、游戏平台、DLC 和启动器版本尚未核对。
+- **变更**：新增并更新 [环境基线](ENVIRONMENT_BASELINE.md)，记录实际元数据字段和待验证事项；更新 README 与技术预研中的 Victoria 3 Mod 元数据说明。
+- **下一步**：在 Paradox Launcher 的 Mods / Playsets 中确认 `test` 是否可见，加入测试播放集并启用，启动游戏后提供主菜单版本/校验码和错误情况。
+- **分支**：本记录位于 `docs/record-vic3-1.15.3-environment`，等待审阅；不合并主线。
+
 ## 2026-12-24 · 项目初始化与第一轮预研
 
 - **依据**：制作人提供的 Initial Project Brief §1–15。范围限文档、架构建议和可行性分析。
