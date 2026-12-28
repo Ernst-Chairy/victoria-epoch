@@ -1,29 +1,78 @@
-# Victoria Epoch
+<div align="center">
 
-A Victoria 3 mod focused on historical simulation.
+# ⚜️ Victoria Epoch
 
-**Project Epoch** 是个人长期维护的《Victoria 3》历史模拟 Mod，正式名称待定。玩家以真实人物的身份，在当时的制度下行使有限职权。重大历史结果固定，玩家可以改变的是参与过程和部分执行细节。
+**History, seen from within · 在历史之中，而不是历史之上**
 
-**当前处于概念设计和技术预研阶段。** 仓库已有设计文档，尚无可玩的历史剧本，也未通过游戏加载测试。1789 年是优先设计目标，1836 年可用于验证机制，1936 年是暂定终点。
+*We are not the architects of history. We are the people who must live through it.*
 
-## 从哪里读起
+<img src="https://raw.githubusercontent.com/Ernst-Chairy/light-year/main/home/art/epoch.webp" alt="Illustration for the Victoria Epoch historical chronicle" width="100%">
 
-| 想了解的内容 | 文档 |
+[🌍 探索历史图谱 · Explore the historical atlas](https://epoch.light-year.space/)
+
+**Victoria 3 Mod · Historical simulation · Work in progress**
+
+</div>
+
+## 🕰️ 一个时代，许多人生
+
+从旧制度的裂缝到工业革命的轰鸣，从议会中的争论到跨洋贸易、工厂与城市的兴起，近代历史不只是由胜败、领土和数字构成。它也是无数身处制度中的人，在有限的信息、权力和时间里不得不作出的选择。
+
+**Victoria Epoch** 是一个面向 *Victoria 3* 的长期个人历史模拟 Mod 构想。它试图让玩家暂时放下操纵国家的全知视角，成为历史中的真实人物，理解一个时代的制度为何如此运转，以及个人如何在其中行动。
+
+*Victoria Epoch is a long-term historical simulation project for Victoria 3, exploring how institutions, information and human agency shape the experience of history. Rather than rewriting the world at will, the player inhabits a historical role with limited power and imperfect knowledge.*
+
+## 📜 从革命到世界大战前夕
+
+独立的[历史图谱](https://epoch.light-year.space/)已经上线，以 **1789–1939** 为叙事范围，包含六个时代与中英双语历史纪事。
+
+| Epoch | 历史主题 |
 | --- | --- |
-| 项目为何而做，哪些原则不能变 | [项目愿景](docs/PROJECT_VISION.md) · [已确认决策](docs/DECISIONS.md) |
-| 玩家做什么，谁能做决定 | [整体设计](docs/GAME_DESIGN.md) · [人物与权力](docs/CHARACTER_SYSTEM.md) |
-| 如何判定历史偏离 | [历史约束](docs/HISTORICAL_CONSTRAINTS.md) |
-| 引擎可能支持什么，还要查什么 | [14 项技术预研](docs/TECHNICAL_FEASIBILITY.md) · [建议架构](docs/ARCHITECTURE.md) |
-| 本地游戏环境和加载验证 | [环境基线](docs/ENVIRONMENT_BASELINE.md) |
-| 下个原型和待定事项 | [路线图](docs/ROADMAP.md) · [开放问题](docs/OPEN_QUESTIONS.md) |
-| 开发规则和变更历史 | [协作规范](AGENTS.md) · [开发记录](docs/DEVELOPMENT_LOG.md) |
+| **1789–1815** | 革命、共和国与帝国 |
+| **1815–1848** | 维也纳体系、工业化与社会变迁 |
+| **1848–1871** | 革命浪潮、民族国家与制度重组 |
+| **1871–1914** | 工业世界、全球经济与帝国时代 |
+| **1914–1919** | 战争、帝国崩解与新秩序 |
+| **1919–1939** | 战后重建、危机与旧秩序的终结 |
 
-## Getting started
+它提供的是理解时代的阅读入口，而非已完成的游戏剧本。Mod 优先研究 1789 年开局，以 1836 年原版环境作为机制验证样本；正式范围及覆盖深度仍须实机验证。
 
-Victoria 3 的本地 Mod 由启动器登记。请在 Paradox Launcher 中创建本地 Mod，并保留它生成的 `.metadata/metadata.json`。不要将其他 Paradox 游戏使用的根目录 `descriptor.mod` 规则直接套用到 Victoria 3。
+## 🏛️ 核心理念 · Design philosophy
 
-1. 当前测试目录为 `Documents/Paradox Interactive/Victoria 3/mod/test`。启动器生成的 `.metadata/metadata.json` 应留在该 Mod 根目录下的 `.metadata/` 文件夹中。
-2. 后续游戏内容直接放在 Mod 根目录，内部路径镜像原版 `game/`，例如 `events/`、`common/`、`localization/`。不要多套一层 `game/` 文件夹。
-3. 仓库根目录含有项目文档和开发资料，不应整体复制到游戏 Mod 目录。运行时文件与项目文档应分开管理；具体同步方式在首个加载测试后确定。
+- **人物与权限 · Character & authority**：扮演真实历史人物。职位、任期、宪法、机构和人际关系决定能够作出的决策。
+- **制度与社会 · Institutions & society**：同名法律和职务不意味着同样的权力。国家和时代之间的差异应当成为体验本身。
+- **经济的自主性 · Economic agency**：商人、企业、劳动者和市场并非玩家随意点击的对象。通过预算、税收、监管和真实职权理解公共事务。
+- **信息与不确定性 · Information**：报告、报纸、外交渠道与行政能力限制认知。知道一件事，不等于有权决定它。
+- **历史的边界 · Historical continuity**：重要历史节点保持真实脉络；玩家的自由存在于参与过程、执行细节和有限选择之中。
 
-仓库保留 [MIT 许可证](LICENSE)。原版游戏文件不随项目分发。
+*The ambition is not a limitless alternate-history sandbox, but a richer way to experience the past: history has consequences, offices have limits, and people have perspectives.*
+
+## 🌱 当前状态 · Project status
+
+| Milestone | Status |
+| --- | --- |
+| 项目愿景与设计原则 | ✓ 已形成初始设计文档 |
+| 本地空 Mod 启动环境 | ✓ 制作人已报告空 Mod 启动测试成功；未验证正式游戏脚本 |
+| 1789–1939 历史图谱 | ✓ [网页已发布](https://epoch.light-year.space/) |
+| 人物权限、制度与历史节点原型 | ◇ 预研中 |
+| 可玩历史场景与正式 Mod 发布 | ◇ 尚未实现 |
+
+这个仓库目前仍主要是设计与技术预研资料，不是已经能够游玩的 Mod。每一项真实实现，都应该来自可以复核的史料、可重复的实机测试和清晰的设计取舍，而非仅凭愿景。
+
+## 🗺️ 项目手记 · Project notes
+
+- [项目愿景](docs/PROJECT_VISION.md) · [整体设计](docs/GAME_DESIGN.md) · [人物与权力](docs/CHARACTER_SYSTEM.md)
+- [历史约束](docs/HISTORICAL_CONSTRAINTS.md) · [技术预研](docs/TECHNICAL_FEASIBILITY.md) · [架构](docs/ARCHITECTURE.md)
+- [开发路线](docs/ROADMAP.md) · [开放问题](docs/OPEN_QUESTIONS.md) · [开发记录](docs/DEVELOPMENT_LOG.md)
+
+独立个人项目，与 Paradox Interactive 无隶属关系。仓库采用 [MIT 许可证](LICENSE)，不分发原版游戏资源。
+
+---
+
+<div align="center">
+
+*Every age leaves behind its own questions. Victoria Epoch is an attempt to listen.* 
+
+[Light-Year Space](https://light-year.space/) · [Victoria Epoch Atlas](https://epoch.light-year.space/)
+
+</div>
