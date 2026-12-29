@@ -1,0 +1,20 @@
+# Extend the vanilla country pulse; never replace its trigger or effect.
+on_monthly_pulse_country = {
+    on_actions = { epoch_gbr_history_pulse }
+}
+
+epoch_gbr_history_pulse = {
+    trigger = {
+        c:GBR ?= root
+        is_player = yes
+        game_date >= 1836.1.1
+        game_date < 1839.1.1
+    }
+    events = {
+        epoch_gbr.1
+        epoch_gbr.2
+        epoch_gbr.3
+        epoch_gbr.4
+        epoch_gbr.5
+    }
+}

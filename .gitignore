@@ -1,0 +1,6 @@
+/dist/
+__pycache__/
+*.pyc
+# Do not collect local saves or full debug logs.
+*.v3
+*.log
