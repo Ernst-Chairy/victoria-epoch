@@ -1,4 +1,4 @@
-namespace = epoch_gbr
+﻿namespace = epoch_gbr
 
 # A small original narrative, not a replacement of the vanilla succession.
 # Country scope is retained throughout. Every branch writes only epoch_gbr_*

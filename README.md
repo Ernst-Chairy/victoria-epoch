@@ -60,7 +60,7 @@
 
 main 已进入真实脚本阶段：0.1.0-alpha.1 保留五个事件、四条阅读选择路径；最新 alpha.2 添加独立王冠与内阁日志，随原有选择更新阅读状态。尚未完成 1.15.3 实机运行，因此不是已验证可玩的正式版本。
 
-**安装预览版：** 查看 [Actions 的 Prototype static checks](https://github.com/Ernst-Chairy/victoria-epoch/actions/workflows/prototype-check.yml) 取得对应版本预览 ZIP（或只运行本仓库的静态检查与打包脚本），不要安装整个仓库。若要验证原始 alpha.1，仍可用[该次已保存的构建](https://github.com/Ernst-Chairy/victoria-epoch/actions/runs/52494815089)。详见 [Alpha.1](docs/PROTOTYPE_ALPHA.md) 与 [Alpha.2 · 历史档案日志](docs/PROTOTYPE_ALPHA2.md)。
+**安装预览版：** 查看 [Actions 的 Prototype static checks](https://github.com/Ernst-Chairy/victoria-epoch/actions/workflows/prototype-check.yml) 取得对应版本**最新 main 成功构建**的预览 ZIP（或运行本仓库的静态检查与打包脚本）。游戏启动目录只安装 `mod/` 的内容；仓库外层的开发文档、测试、脚本不安装。Alpha.2 已按制作人的启动日志修复 UTF-8 BOM，并补充两张 Mod 封面；请使用最新构建。若要验证原始 alpha.1，仍可用[该次已保存的构建](https://github.com/Ernst-Chairy/victoria-epoch/actions/runs/52494815089)。详见 [Alpha.1](docs/PROTOTYPE_ALPHA.md) 与 [Alpha.2 · 历史档案日志](docs/PROTOTYPE_ALPHA2.md)。
 
 ## 🗺️ 项目手记 · Project notes
 

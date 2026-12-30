@@ -2,6 +2,12 @@
 
 **实验性预览，目标 Victoria 3 1.15.3。静态与抽象状态检查通过不表示游戏引擎已运行。** 本版不再新增历史事件，专注一个真实、可观察的新功能：在阅读五条既有事件定义产生的状态时，有一个可回看进度的日志。
 
+## 2026-12-30 实机日志反馈与编码修正
+
+制作人试运行 alpha.1 后提供启动日志，游戏已读取两个 Mod 脚本，明确警告事件与 on_action 文件缺少 UTF-8 BOM；alpha.2 的新增日志脚本亦补齐 BOM。三个脚本除 BOM 外字节不变，CI 新增全部脚本和本地化文件单一 BOM 回归检查，启动器 JSON 保留普通 UTF-8。原 alpha.1 的 chapter_complete 未读警告由 alpha.2 日志的实际条件读取解决，仍需新一轮实机确认。日志中其他与旧存档游戏规则、资源重复和原版中文本地化有关的消息未修改原版处理。用户确认在 alpha.2 修复、验证，不另起版本号；下载最新 main 构建包，勿同时启用旧包。尚未获得事件触发或日志 UI 实测结果。
+
+制作人同时要求 Mod 封面，并明确仅安装仓库 `mod/` 内容。参照 [Victoria 3 Modding Co-op 模板固定提交](https://github.com/Victoria-3-Modding-Co-op/Mod-Template/tree/317ed30aa0cee6b655cc2c89fa1ec495aed6c70c/mod)，两种尺寸的原创封面分别位于 `mod/thumbnail.png`（512×512）、`mod/.metadata/thumbnail.png`（600×333），元数据 picture 指向 mod 根缩略图。包内包括两图且无仓库外层文件；未实际启动验证缩略图显示，也没有发布 Steam Workshop。游戏正文维持独立原生中文与英文词条，所有事件、选择、提示和日志键均成对验证；启动器元数据用双语名称与简介（启动器能否正确显示中文仍需实机测试）。
+
 ## 实现边界
 
 - `mod/common/journal_entries/epoch_gbr_journal.txt`：新的国家语境日志 `je_epoch_gbr_crown_and_cabinet`，仅 GBR 玩家、1836–1838 年；尚未显示开场的晚期开局不主动展开。既有开场标志可用于显示未完成的阅读记录，但旧档迁移**未实机验证**。
@@ -27,7 +33,7 @@
 
 ## 安装和验收
 
-从 [Actions](https://github.com/Ernst-Chairy/victoria-epoch/actions/workflows/prototype-check.yml) 对应 alpha.2 成功构建取得 ZIP。或执行 `python scripts/test_prototype.py && python scripts/package_prototype.py`。压缩包内只有 `victoria-epoch-preview/` 的八个实际 Mod 文件；版本为 0.1.0-alpha.2，仍沿用原 Mod ID。**勿覆盖原 alpha.1 测试目录；不要将两个相同 ID 的版本同时启用。** 可暂移旧目录到游戏 Mod 路径外备份；独立播放集及新档，保留 alpha.1 [已生成构建](https://github.com/Ernst-Chairy/victoria-epoch/actions/runs/52494815089)。
+从 [Actions](https://github.com/Ernst-Chairy/victoria-epoch/actions/workflows/prototype-check.yml) 对应 alpha.2 成功构建取得 ZIP。或执行 `python scripts/test_prototype.py && python scripts/package_prototype.py`。压缩包内只有 `victoria-epoch-preview/` 的十个实际 Mod 文件（含两张封面）；版本为 0.1.0-alpha.2，仍沿用原 Mod ID。**勿覆盖原 alpha.1 测试目录；不要将两个相同 ID 的版本同时启用。** 可暂移旧目录到游戏 Mod 路径外备份；独立播放集及新档，保留 alpha.1 [已生成构建](https://github.com/Ernst-Chairy/victoria-epoch/actions/runs/52494815089)。
 
 1. 新建 1836 英国独立测试档，观察日志是否显示、组/图标默认是否正确、中文及英文标题和进度。
 2. 执行四条事件路径，分别在事件未选、选后、下一历史日期前后观察日志。如果出现早/重复事件、显示错误或日志不随选择更新，记录日期与带 `epoch_gbr` / `je_epoch_gbr` 的脱敏错误日志。
@@ -35,4 +41,4 @@
 4. 若 alpha.1 已能运行，使用**复制的测试存档**探索升级到 alpha.2；这不是已承诺的跨版本兼容功能。
 5. 若日志语法无效但 alpha.1 事件可用，回退 alpha.1 原有 ZIP；不覆盖任何原版游戏与私人存档。
 
-**本地自动验证**：七项测试包括对实际源代码结构、精确中英键和 BOM 的验证，四条分支的逐次标志与日志状态映射、英国玩家及日期门槛、逾期和完成结局、包内容与确定性 SHA256。该 Python 模型不是 Jomini 解释器，不证明 UI、实际脚本排程、跨版本存档或运行兼容。下一轮应根据实机反馈再推进人物真实权限与角色扮演，而非把阅读日志当作角色接管系统。
+**本地自动验证**：九项测试包括对实际源代码结构、精确中英键和 BOM 的验证，四条分支的逐次标志与日志状态映射、英国玩家及日期门槛、逾期和完成结局、包内容与确定性 SHA256。该 Python 模型不是 Jomini 解释器，不证明 UI、实际脚本排程、跨版本存档或运行兼容。下一轮应根据实机反馈再推进人物真实权限与角色扮演，而非把阅读日志当作角色接管系统。
