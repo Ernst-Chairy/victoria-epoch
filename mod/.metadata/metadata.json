@@ -1,10 +1,10 @@
 {
-  "name": "Victoria Epoch · 王冠与内阁 (Alpha)",
+  "name": "Victoria Epoch · 历史人物 (Alpha)",
   "id": "com.github.ernst-chairy.victoria-epoch",
-  "version": "0.1.0-alpha.2",
+  "version": "0.1.0-alpha.3",
   "game_id": "victoria3",
   "supported_game_version": "1.15.3",
-  "short_description": "1836–1838 Britain: historical dossiers and journal. Preview, playtest pending. / 英国王冠与内阁：历史档案与日志，预览版，待实机验证。",
+  "short_description": "A historical person, not a nation: identity and limited authority in Britain. Preview, playtest pending. / 真实历史人物视角与有限职权；英国试验预览，待实机。",
   "tags": [
     "Gameplay"
   ],

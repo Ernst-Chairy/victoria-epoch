@@ -1,6 +1,6 @@
 ﻿# Extend the vanilla country pulse; never replace its trigger or effect.
 on_monthly_pulse_country = {
-    on_actions = { epoch_gbr_history_pulse }
+    on_actions = { epoch_gbr_history_pulse epoch_person_maintenance }
 }
 
 epoch_gbr_history_pulse = {

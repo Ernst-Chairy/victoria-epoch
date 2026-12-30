@@ -1,0 +1,8 @@
+﻿# Identity marker only. No archetype, automatic assignment, spawn, modifiers or title override.
+character_role_epoch_person_focus = {
+    texture = "gfx/interface/icons/character_role_icons/politician.dds"
+    priority = 1
+    auto_assigned = no
+    spawn_characters_to_pool = no
+    should_use_title_in_name = no
+}

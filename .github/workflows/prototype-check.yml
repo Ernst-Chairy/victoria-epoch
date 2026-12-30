@@ -15,8 +15,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/test_prototype.py
+      - run: python scripts/test_character_focus.py
       - run: python scripts/package_prototype.py
       - uses: actions/upload-artifact@v4
         with:
-          name: victoria-epoch-0.1.0-alpha.2
-          path: dist/victoria-epoch-0.1.0-alpha.2.zip
+          name: victoria-epoch-0.1.0-alpha.3
+          path: dist/victoria-epoch-0.1.0-alpha.3.zip
