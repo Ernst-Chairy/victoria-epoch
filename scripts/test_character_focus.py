@@ -1,6 +1,7 @@
 """Execute the candidate's narrow character/office state contract in an abstract model.
 Not a Jomini parser or game engine. Unknown expressions/effects fail closed.
 """
+from datetime import date, timedelta
 from dataclasses import dataclass, field
 import json
 import re
@@ -19,6 +20,8 @@ EVENTS = dict((k,v) for k,_,v in parse(MOD/"events/epoch_person_events.txt") if 
 class Country:
     tag: str = "GBR"
     player: bool = True
+    monarchy: bool = True
+    regency: bool = False
     variables: dict = field(default_factory=dict)
 @dataclass(eq=False)
 class Group:
@@ -28,12 +31,14 @@ class Person:
     name: str
     owner: Country
     historical: bool = True
+    template: str = ""
     alive: bool = True
     exile: bool = False
     void: bool = False
     sovereign: bool = False
     leader: bool = False
     interest_group: Group | None = None
+    expires: dict = field(default_factory=dict)
     roles: set = field(default_factory=lambda: {"vanilla_role"})
     variables: dict = field(default_factory=dict)
 @dataclass
@@ -44,8 +49,9 @@ class Context:
     prev: object = None
     scopes: dict = field(default_factory=dict)
     notifications: list = field(default_factory=list)
+    when: date = date(1836,1,1)
     def move(self, target):
-        return Context(target,self.root,self.actor,self.current,self.scopes,self.notifications)
+        return Context(target,self.root,self.actor,self.current,self.scopes,self.notifications,self.when)
 
 def resolve(key, c):
     if key=="owner": return getattr(c.current,"owner",None)
@@ -65,15 +71,25 @@ def resolve(key, c):
 def predicate(block,c):
     attrs={"is_historical":"historical","is_character_alive":"alive","is_in_exile_pool":"exile",
            "is_in_void":"void","is_ruler_of_own_country":"sovereign","is_interest_group_leader":"leader",
-           "is_in_government":"in_government","is_player":"player"}
+           "is_in_government":"in_government","is_player":"player","has_gov_regency":"regency"}
     for k,op,v in block:
         if k in attrs:
             assert op=="=" and v in ("yes","no")
             result=getattr(c.current,attrs[k])==(v=="yes")
         elif k=="has_role": result=v in c.current.roles
-        elif k=="has_variable": result=v in c.current.variables
+        elif k=="has_template": result=c.current.template==v
+        elif k=="has_law_or_variant":
+            assert v=="law_type:law_monarchy"
+            result=c.current.monarchy
+        elif k=="game_date":
+            target=date(*map(int,v.split(".")))
+            result={">=":c.when>=target,"<":c.when<target}[op]
+        elif k=="has_variable":
+            expiry=getattr(c.current,"expires",{}).get(v)
+            result=v in c.current.variables and (expiry is None or c.when<expiry)
         elif k in TRIGGERS:
             assert v=="yes"; result=predicate(TRIGGERS[k],c)
+        elif k=="AND": result=predicate(v,c)
         elif k=="NOT": result=not predicate(v,c)
         elif k=="OR": result=any(predicate([a],c) for a in v)
         elif k=="custom_tooltip":
@@ -87,9 +103,15 @@ def predicate(block,c):
     return True
 
 def apply(block,c):
+    previous_if=None
     for k,op,v in block:
         if k=="if":
-            if predicate(one(v,"limit"),c): apply([(a,b,d) for a,b,d in v if a!="limit"],c)
+            previous_if=predicate(one(v,"limit"),c)
+            if previous_if: apply([(a,b,d) for a,b,d in v if a!="limit"],c)
+        elif k=="else":
+            assert previous_if is not None
+            if not previous_if: apply(v,c)
+            previous_if=None
         elif k in ("owner","interest_group") or k.startswith("var:"):
             obj=resolve(k,c)
             if obj is not None: apply(v,c.move(obj))
@@ -98,7 +120,13 @@ def apply(block,c):
         elif k=="save_scope_as":
             assert v.startswith(BASE);c.scopes[v]=c.current
         elif k=="set_variable":
-            if isinstance(v,list): key=one(v,"name");val=resolve(one(v,"value"),c)
+            if isinstance(v,list):
+                key=one(v,"name")
+                raw=one(v,"value")
+                val=True if raw=="yes" else resolve(raw,c)
+                if values(v,"days"):
+                    assert isinstance(c.current,Person)
+                    c.current.expires[key]=c.when+timedelta(days=int(one(v,"days")))
             else:key=v;val=True
             assert key.startswith(BASE);c.current.variables[key]=val
         elif k=="remove_variable":
@@ -118,14 +146,14 @@ def apply(block,c):
             assert v.startswith(BASE)
         else:
             raise AssertionError("Unknown or disallowed effect "+k)
-def interact(key,p,actor,forced=False):
-    c=Context(p,p,actor)
+def interact(key,p,actor,forced=False,when=date(1836,1,1)):
+    c=Context(p,p,actor,when=when)
     a=ACTIONS[key]
     if forced or all(predicate(one(a,t),c) for t in ("potential","possible")):
         apply(one(a,"effect"),c)
     return c.notifications
-def available(key,p,actor):
-    c=Context(p,p,actor)
+def available(key,p,actor,when=date(1836,1,1)):
+    c=Context(p,p,actor,when=when)
     return all(predicate(one(ACTIONS[key],f),c) for f in ("potential","possible"))
 def pulse(country):
     c=Context(country,country,country)
@@ -135,12 +163,12 @@ def death(person):
     person.alive=False;c=Context(person,person,person.owner)
     a=LIFECYCLE["epoch_person_death_notice"]
     if predicate(one(a,"trigger"),c):apply(one(a,"effect"),c)
-CHOOSE=BASE+"choose";LEAVE=BASE+"leave";CROWN=BASE+"crown_briefing";GOV=BASE+"government_memorandum";PRIVATE=BASE+"private_reflection"
+CHOOSE=BASE+"choose";LEAVE=BASE+"leave";CROWN=BASE+"crown_briefing";GOV=BASE+"government_memorandum";PRIVATE=BASE+"private_reflection";COUNSEL=BASE+"request_counsel"
 class FocusTest(unittest.TestCase):
     def setUp(self):
         self.gb=Country()
-        self.crown=Person("Historical sovereign",self.gb,sovereign=True)
-        self.member=Person("Historical politician",self.gb,leader=True,interest_group=Group(True))
+        self.crown=Person("William IV",self.gb,template="gbr_william_hanover_template",sovereign=True)
+        self.member=Person("Melbourne",self.gb,template="GBR_william_lamb",leader=True,interest_group=Group(True))
     def select(self,p):
         self.assertTrue(available(CHOOSE,p,self.gb))
         interact(CHOOSE,p,self.gb)
@@ -197,13 +225,55 @@ class FocusTest(unittest.TestCase):
         self.select(self.member);self.member.owner=Country("FRA");pulse(self.gb)
         self.assertNotIn(FOCUS,self.gb.variables);self.assertNotIn(MARKER,self.member.roles)
         self.assertFalse(available(CHOOSE,self.member,self.gb))
+    def test_counsel_is_recipient_specific_and_expires(self):
+        self.select(self.crown)
+        peel=Person("Peel",self.gb,template="GBR_robert_peel",leader=True,interest_group=Group(False))
+        self.assertEqual(interact(COUNSEL,self.member,self.gb),["epoch_person.4"])
+        self.assertEqual(interact(COUNSEL,peel,self.gb),["epoch_person.5"])
+        self.assertFalse(available(COUNSEL,self.member,self.gb,when=date(1836,1,30)))
+        self.assertEqual(interact(COUNSEL,self.member,self.gb,forced=True,when=date(1836,1,30)),[])
+        self.assertTrue(available(COUNSEL,self.member,self.gb,when=date(1836,1,31)))
+        self.member.interest_group.in_government=False
+        self.assertEqual(interact(COUNSEL,self.member,self.gb,when=date(1836,1,31)),["epoch_person.5"])
+        self.assertIs(self.gb.variables[FOCUS],self.crown)
+        self.assertEqual(self.member.roles,{"vanilla_role"})
+        self.assertTrue(self.member.leader)
+        self.assertFalse(self.member.interest_group.in_government)
+    def test_counsel_checks_actual_history_and_regency(self):
+        self.select(self.crown)
+        self.assertTrue(available(COUNSEL,self.member,self.gb,when=date(1837,6,19)))
+        self.assertFalse(available(COUNSEL,self.member,self.gb,when=date(1837,6,20)))
+        self.assertFalse(available(COUNSEL,self.member,self.gb,when=date(1835,12,31)))
+        victoria=Person("Victoria",self.gb,template="gbr_queen_victoria_template",sovereign=True)
+        self.crown.sovereign=False
+        self.assertFalse(available(COUNSEL,self.member,self.gb))
+        self.select(victoria)
+        self.assertFalse(available(COUNSEL,self.member,self.gb,when=date(1837,6,19)))
+        self.assertTrue(available(COUNSEL,self.member,self.gb,when=date(1837,6,20)))
+        self.assertFalse(available(COUNSEL,self.member,self.gb,when=date(1839,1,1)))
+        self.gb.regency=True
+        self.assertFalse(available(COUNSEL,self.member,self.gb,when=date(1837,6,21)))
+        self.assertFalse(available(CROWN,victoria,self.gb))
+        self.gb.regency=False
+        self.gb.monarchy=False
+        self.assertFalse(available(COUNSEL,self.member,self.gb,when=date(1837,6,21)))
+    def test_counsel_invalid_target_or_lost_authority(self):
+        self.select(self.member)
+        self.assertFalse(available(COUNSEL,self.member,self.gb))
+        self.select(self.crown)
+        for p in (Person("other",self.gb,leader=True),Person("dead",self.gb,template="GBR_robert_peel",leader=True,alive=False),Person("foreign",Country("FRA"),template="GBR_robert_peel",leader=True),Person("retired",self.gb,template="GBR_robert_peel"),Person("void",self.gb,template="GBR_robert_peel",leader=True,void=True)):
+            self.assertFalse(available(COUNSEL,p,self.gb))
+            self.assertEqual(interact(COUNSEL,p,self.gb,forced=True),[])
+        self.crown.sovereign=False
+        self.assertEqual(interact(COUNSEL,self.member,self.gb,forced=True),[])
+        self.assertNotIn(BASE+"counsel_recent",self.member.variables)
     def test_no_unauthorised_narrative_and_bilingual_keys(self):
-        self.assertEqual(set(ACTIONS),{CHOOSE,LEAVE,CROWN,GOV,PRIVATE})
+        self.assertEqual(set(ACTIONS),{CHOOSE,LEAVE,CROWN,GOV,PRIVATE,COUNSEL})
         for k,a in ACTIONS.items():
             self.assertEqual(one(one(a,"ai_chance"),"value"),"0")
             self.assertEqual(one(one(a,"effect"),"if")[0][2],one(a,"possible"))
             self.assertEqual(one(a,"show_requirements"),"yes")
-        keys={MARKER,*ACTIONS,CHOOSE+"_tt",LEAVE+"_tt",CROWN+"_requirement",GOV+"_requirement",PRIVATE+"_requirement","epoch_person.private_record_tt"}
+        keys={MARKER,*ACTIONS,CHOOSE+"_tt",LEAVE+"_tt",CROWN+"_requirement",GOV+"_requirement",PRIVATE+"_requirement",COUNSEL+"_requirement","epoch_person.private_record_tt"}
         # event localizations are explicitly referenced; options have no game effects.
         for e in EVENTS.values():
             for k in ("title","desc","flavor"):keys.add(one(e,k))

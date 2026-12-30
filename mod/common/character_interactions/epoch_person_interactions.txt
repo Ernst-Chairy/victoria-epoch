@@ -158,3 +158,46 @@ epoch_person_private_reflection = {
         }
     }
 }
+
+# A relationship-specific action: the target is Lamb or Peel; the actor's stored
+# historical sovereign, not a generic country controller, supplies authority.
+epoch_person_request_counsel = {
+    icon = "gfx/interface/icons/character_role_icons/politician.dds"
+    show_requirements = yes
+    ai_chance = { value = 0 }
+    potential = {
+        owner ?= scope:actor
+        epoch_person_counsel_target = yes
+        owner ?= { has_variable = epoch_person_focus }
+    }
+    possible = {
+        owner ?= scope:actor
+        custom_tooltip = {
+            text = epoch_person_request_counsel_requirement
+            epoch_person_counsel_available = yes
+        }
+    }
+    effect = {
+        if = {
+            limit = {
+                owner ?= scope:actor
+                custom_tooltip = {
+                    text = epoch_person_request_counsel_requirement
+                    epoch_person_counsel_available = yes
+                }
+            }
+            set_variable = {
+                name = epoch_person_counsel_recent
+                value = yes
+                days = 30
+            }
+            if = {
+                limit = { interest_group ?= { is_in_government = yes } }
+                owner ?= { trigger_event = { id = epoch_person.4 days = 0 popup = yes } }
+            }
+            else = {
+                owner ?= { trigger_event = { id = epoch_person.5 days = 0 popup = yes } }
+            }
+        }
+    }
+}

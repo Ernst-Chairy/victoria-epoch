@@ -149,7 +149,7 @@ class PrototypeTests(unittest.TestCase):
         metadata = json.loads((MOD/".metadata/metadata.json").read_text())
         self.assertEqual(metadata["game_id"],"victoria3")
         self.assertEqual(metadata["supported_game_version"],"1.15.3")
-        self.assertEqual(metadata["version"],"0.1.0-alpha.3")
+        self.assertEqual(metadata["version"],"0.1.0-alpha.4")
         self.assertEqual(set(str(p.relative_to(MOD)) for p in MOD.rglob("*") if p.is_file()),{
             ".metadata/metadata.json", ".metadata/thumbnail.png", "thumbnail.png","events/epoch_gbr_events.txt",
             "common/on_actions/epoch_gbr_pulse.txt", "common/journal_entries/epoch_gbr_journal.txt",

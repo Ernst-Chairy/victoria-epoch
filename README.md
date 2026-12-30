@@ -55,13 +55,13 @@
 | 本地空 Mod 启动环境 | ✓ 制作人已报告空 Mod 启动测试成功；未验证正式游戏脚本 |
 | 1789–1939 历史图谱 | ✓ [网页已发布](https://epoch.light-year.space/) |
 | 1836–1838 英国历史档案候选版 | ◇ Alpha.2 档案、事件及分组修复保留 |
-| 人物身份与职权原型 | ◇ 0.1.0-alpha.3：英国实际历史人物选择、身份标识、动态权限、人物生命周期、三种私人行动；静态检查完成，实机待验 |
+| 人物身份与职权原型 | ◇ 0.1.0-alpha.4：实际历史人物选择、动态职权、限期御前会见；20项静态与抽象测试通过，实机待验 |
 | 角色实际权限和历史节点强制机制 | ◇ 预研中 |
 | 可玩历史场景与正式 Mod 发布 | ◇ 尚未实现 |
 
-main 已进入真实脚本阶段。Alpha.1/2 的历史档案和独立日志仍保留；**Alpha.3 是人物身份原型，不是更多日志。** 在英国的真实历史人物界面选择自己的身份，游戏角色引用随身份保存，政治行动按照人物当前职权开放，失去职位不自动换人，死亡后须另选。人物标识仅用于视角，三种动作只记录私人档案或意见，不干预原版历史。此版本尚未限制全部原版国家界面，也不是已完成的确定性历史模拟；实机验证仍需制作人。
+main 已进入真实脚本阶段。Alpha.1/2 的历史档案和独立日志仍保留；**Alpha.4 继续以实际人物为核心，而不是更多日志。** 在英国的真实历史人物界面选择自己的身份，游戏角色引用随身份保存，政治行动按照人物当前职权开放，失去职位不自动换人，死亡后须另选。人物标识仅用于视角，私人行动仅记录档案或意见，不干预原版历史。新增对兰姆和皮尔的有期限会见，历史君主、实际在位、君主制、摄政、受召者身份与职务及30日冷却共同决定权限。此版本尚未限制全部原版国家界面，也不是已完成的确定性历史模拟；Alpha.3 已通过引擎加载验证；Alpha.4 的新交互仍需实机验证。
 
-**安装预览版：** 查看 [Actions 的 Prototype static checks](https://github.com/Ernst-Chairy/victoria-epoch/actions/workflows/prototype-check.yml) 取得对应版本**最新 main 成功构建**的预览 ZIP（或运行本仓库的静态检查与打包脚本）。游戏启动目录只安装 `mod/` 的内容；仓库外层的开发文档、测试、脚本不安装。Alpha.2 的编码、日志分组和封面修复在 Alpha.3 保留；请使用最新构建。启用单一版本，勿同时安装相同 ID 的候选包。若要验证原始 alpha.1，仍可用[该次已保存的构建](https://github.com/Ernst-Chairy/victoria-epoch/actions/runs/52494815089)。详见 [Alpha.1](docs/PROTOTYPE_ALPHA.md) 、[Alpha.2 · 历史档案日志](docs/PROTOTYPE_ALPHA2.md)与 [Alpha.3 · 人物身份原型](docs/PROTOTYPE_ALPHA3.md)。
+**安装预览版：** 查看 [Actions 的 Prototype static checks](https://github.com/Ernst-Chairy/victoria-epoch/actions/workflows/prototype-check.yml) 取得对应版本**最新 main 成功构建**的预览 ZIP（或运行本仓库的静态检查与打包脚本）。游戏启动目录只安装 `mod/` 的内容；仓库外层的开发文档、测试、脚本不安装。Alpha.2 的编码、日志分组和封面修复在 Alpha.4 保留；请使用最新构建。启用单一版本，勿同时安装相同 ID 的候选包。若要验证原始 alpha.1，仍可用[该次已保存的构建](https://github.com/Ernst-Chairy/victoria-epoch/actions/runs/52494815089)。详见 [Alpha.1](docs/PROTOTYPE_ALPHA.md) 、[Alpha.2 · 历史档案日志](docs/PROTOTYPE_ALPHA2.md)、[Alpha.3 · 人物身份原型](docs/PROTOTYPE_ALPHA3.md) 与 [Alpha.4 · 宫廷会见](docs/PROTOTYPE_ALPHA4.md)。
 
 ## 🗺️ 项目手记 · Project notes
 

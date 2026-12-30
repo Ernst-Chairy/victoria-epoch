@@ -19,5 +19,5 @@ jobs:
       - run: python scripts/package_prototype.py
       - uses: actions/upload-artifact@v4
         with:
-          name: victoria-epoch-0.1.0-alpha.3
-          path: dist/victoria-epoch-0.1.0-alpha.3.zip
+          name: victoria-epoch-0.1.0-alpha.4
+          path: dist/victoria-epoch-0.1.0-alpha.4.zip

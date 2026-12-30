@@ -55,3 +55,39 @@ epoch_person.3 = {
         custom_tooltip = epoch_person.private_record_tt
     }
 }
+
+epoch_person.4 = {
+    type = country_event
+    placement = root
+    title = epoch_person.4.t
+    desc = epoch_person.4.d
+    flavor = epoch_person.4.f
+    duration = 3
+    trigger = {
+        c:GBR ?= root
+        is_player = yes
+    }
+    option = {
+        name = epoch_person.4.a
+        default_option = yes
+        custom_tooltip = epoch_person.private_record_tt
+    }
+}
+
+epoch_person.5 = {
+    type = country_event
+    placement = root
+    title = epoch_person.5.t
+    desc = epoch_person.5.d
+    flavor = epoch_person.5.f
+    duration = 3
+    trigger = {
+        c:GBR ?= root
+        is_player = yes
+    }
+    option = {
+        name = epoch_person.5.a
+        default_option = yes
+        custom_tooltip = epoch_person.private_record_tt
+    }
+}

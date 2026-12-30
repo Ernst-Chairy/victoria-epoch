@@ -6,7 +6,7 @@ import argparse
 
 root=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
-parser.add_argument("--output",type=Path,default=root/"dist/victoria-epoch-0.1.0-alpha.3.zip")
+parser.add_argument("--output",type=Path,default=root/"dist/victoria-epoch-0.1.0-alpha.4.zip")
 args=parser.parse_args()
 mod=root/"mod"
 files=sorted(p for p in mod.rglob("*") if p.is_file())

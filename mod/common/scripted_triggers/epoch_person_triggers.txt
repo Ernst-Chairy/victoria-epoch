@@ -18,6 +18,10 @@ epoch_person_is_focused = {
 epoch_person_crown_authority = {
     is_in_exile_pool = no
     is_ruler_of_own_country = yes
+    owner ?= {
+        has_law_or_variant = law_type:law_monarchy
+        has_gov_regency = no
+    }
 }
 epoch_person_government_voice = {
     is_in_exile_pool = no
@@ -28,4 +32,43 @@ epoch_person_government_voice = {
 epoch_person_private_status = {
     NOT = { epoch_person_crown_authority = yes }
     NOT = { epoch_person_government_voice = yes }
+}
+
+# Narrow, documented pilot: the crown's historical identity and date must both agree
+# with the actual monarch. This permission check does not force the succession.
+epoch_person_historical_crown_authority = {
+    epoch_person_crown_authority = yes
+    game_date >= 1836.1.1
+    game_date < 1839.1.1
+    OR = {
+        AND = {
+            has_template = gbr_william_hanover_template
+            game_date < 1837.6.20
+        }
+        AND = {
+            has_template = gbr_queen_victoria_template
+            game_date >= 1837.6.20
+        }
+    }
+}
+# The two statesmen already exist in the original 1836 setup. Do not spawn or appoint.
+epoch_person_counsel_target = {
+    epoch_person_living_british = yes
+    is_in_exile_pool = no
+    is_in_void = no
+    OR = {
+        has_template = GBR_william_lamb
+        has_template = GBR_robert_peel
+    }
+}
+epoch_person_counsel_available = {
+    epoch_person_counsel_target = yes
+    is_interest_group_leader = yes
+    NOT = { has_variable = epoch_person_counsel_recent }
+    owner ?= {
+        var:epoch_person_focus ?= {
+            epoch_person_is_focused = yes
+            epoch_person_historical_crown_authority = yes
+        }
+    }
 }
