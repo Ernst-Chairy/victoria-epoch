@@ -215,13 +215,24 @@ class PrototypeTests(unittest.TestCase):
             if passes(one(outcome,"trigger"),"GBR",True,game_date(date),flags):
                 return one(outcome,"conclusion_desc")
         return None
+    def test_journal_engine_required_fields(self):
+        # Runtime log of 1.15.3 found both fields missing, even though a
+        # previous version's published schema marked group as optional.
+        j = self.journal()
+        self.assertEqual(one(j, "group"), "je_group_historical_content")
+        self.assertEqual(one(j, "activation_description"), [("always", "=", "yes")])
+        # Activation description is a presentation trigger, not a new
+        # gameplay condition/effect. Separate actual eligibility remains.
+        self.assertTrue(self.journal_active_candidate("1836.1.1", set()))
+        self.assertFalse(self.journal_active_candidate("1836.1.1", set(), "FRA"))
+        self.assertFalse(self.journal_active_candidate("1836.1.1", set(), "GBR", False))
     def test_journal_contract_and_localisation(self):
         j=self.journal()
         self.assertEqual(one(j,"context"),"country")
         self.assertEqual(one(j,"can_deactivate"),"yes")
         self.assertEqual(one(j,"transferable"),"no")
         self.assertEqual(one(j,"can_revolution_inherit"),"no")
-        self.assertEqual(set(k for k,_,_ in j),{"context","is_shown_when_inactive","possible","can_deactivate","transferable","can_revolution_inherit","reason","status_desc","outcome"})
+        self.assertEqual(set(k for k,_,_ in j),{"group","context","activation_description","is_shown_when_inactive","possible","can_deactivate","transferable","can_revolution_inherit","reason","status_desc","outcome"})
         keys={"je_epoch_gbr_crown_and_cabinet",one(j,"reason")}
         for key,_,value in one(one(j,"status_desc"),"first_valid"):
             keys.add(value if key=="desc" else one(value,"desc"))
