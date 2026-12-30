@@ -10,7 +10,7 @@ parser.add_argument("--output",type=Path,default=root/"dist/victoria-epoch-0.1.0
 args=parser.parse_args()
 mod=root/"mod"
 files=sorted(p for p in mod.rglob("*") if p.is_file())
-assert len(files)==8
+assert len(files)==10
 args.output.parent.mkdir(parents=True,exist_ok=True)
 with ZipFile(args.output,"w",compression=ZIP_DEFLATED) as z:
     for p in files:

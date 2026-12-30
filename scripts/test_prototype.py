@@ -3,6 +3,7 @@ from pathlib import Path
 import datetime as dt
 import json
 import re
+import struct
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -121,13 +122,36 @@ class PrototypeTests(unittest.TestCase):
         event = self.events[event]
         apply_effects(one(event,"immediate"),flags)
         apply_effects(values(event,"option")[choice],flags)
+    def test_jomini_source_encoding(self):
+        # The game reads script .txt and localization .yml as UTF-8 with BOM.
+        # Parsing with utf-8-sig alone would silently accept a missing BOM.
+        for path in sorted(MOD.rglob("*")):
+            if path.suffix not in (".txt", ".yml") or not path.is_file():
+                continue
+            raw=path.read_bytes()
+            with self.subTest(path=str(path.relative_to(MOD))):
+                self.assertTrue(raw.startswith(b"\xef\xbb\xbf"), str(path))
+                decoded=raw.decode("utf-8-sig")
+                self.assertFalse(decoded.startswith("\ufeff"), "duplicate BOM")
+        # Keep launcher metadata as ordinary UTF-8 JSON, not a game script.
+        self.assertFalse((MOD/".metadata/metadata.json").read_bytes().startswith(b"\xef\xbb\xbf"))
+    def test_thumbnail_metadata_and_dimensions(self):
+        m=json.loads((MOD/".metadata/metadata.json").read_text())
+        self.assertEqual(m["picture"],"thumbnail.png")
+        for path,size in ((MOD/m["picture"],(512,512)),(MOD/".metadata/thumbnail.png",(600,333))):
+            data=path.read_bytes()
+            self.assertEqual(data[:8],b"\x89PNG\r\n\x1a\n")
+            self.assertEqual(data[12:16],b"IHDR")
+            self.assertEqual(struct.unpack(">II",data[16:24]),size)
+            self.assertLess(len(data),1024*1024)
+            self.assertTrue(data.endswith(b"IEND\xaeB`\x82"))
     def test_metadata_and_package_scope(self):
         metadata = json.loads((MOD/".metadata/metadata.json").read_text())
         self.assertEqual(metadata["game_id"],"victoria3")
         self.assertEqual(metadata["supported_game_version"],"1.15.3")
         self.assertEqual(metadata["version"],"0.1.0-alpha.2")
         self.assertEqual(set(str(p.relative_to(MOD)) for p in MOD.rglob("*") if p.is_file()),{
-            ".metadata/metadata.json","events/epoch_gbr_events.txt",
+            ".metadata/metadata.json", ".metadata/thumbnail.png", "thumbnail.png","events/epoch_gbr_events.txt",
             "common/on_actions/epoch_gbr_pulse.txt", "common/journal_entries/epoch_gbr_journal.txt",
             "localization/english/epoch_gbr_journal_l_english.yml",
             "localization/simp_chinese/epoch_gbr_journal_l_simp_chinese.yml",

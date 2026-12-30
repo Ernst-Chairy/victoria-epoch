@@ -1,4 +1,4 @@
-# 1.15 outcome schema. Pure reading companion to the existing country events.
+﻿# 1.15 outcome schema. Pure reading companion to the existing country events.
 # No event is fired from here; no game state is changed by this entry.
 je_epoch_gbr_crown_and_cabinet = {
     context = country
