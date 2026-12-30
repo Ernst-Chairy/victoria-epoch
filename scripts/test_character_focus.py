@@ -148,8 +148,8 @@ class FocusTest(unittest.TestCase):
         self.assertIn(MARKER,p.roles)
     def test_marker_is_not_a_real_office(self):
         obj=one(parse(MOD/"common/character_roles/epoch_person_focus.txt"),MARKER)
-        self.assertEqual(set(k for k,_,_ in obj),{"texture","priority","auto_assigned","spawn_characters_to_pool","should_use_title_in_name"})
-        for k in ("auto_assigned","spawn_characters_to_pool","should_use_title_in_name"):self.assertEqual(one(obj,k),"no")
+        self.assertEqual(set(k for k,_,_ in obj),{"texture","priority","auto_assigned","spawn_characters_to_pool"})
+        for k in ("auto_assigned","spawn_characters_to_pool"):self.assertEqual(one(obj,k),"no")
         self.assertEqual(one(obj,"priority"),"1")
     def test_only_living_historical_owned_person(self):
         for p,actor in [(Person("generated",self.gb,historical=False),self.gb),(Person("dead",self.gb,alive=False),self.gb),
