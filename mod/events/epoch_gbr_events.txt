@@ -1,0 +1,150 @@
+namespace = epoch_gbr
+
+# A small original narrative, not a replacement of the vanilla succession.
+# Country scope is retained throughout. Every branch writes only epoch_gbr_*
+# variables, and each event has an explicit date, identity and repeat guard.
+
+epoch_gbr.1 = {
+    type = country_event
+    placement = root
+    title = epoch_gbr.1.t
+    desc = epoch_gbr.1.d
+    flavor = epoch_gbr.1.f
+    duration = 3
+    fire_only_once = yes
+    trigger = {
+        c:GBR ?= root
+        is_player = yes
+        game_date >= 1836.1.1
+        game_date < 1837.6.20
+        NOT = { has_variable = epoch_gbr_intro_seen }
+    }
+    immediate = { set_variable = epoch_gbr_intro_seen }
+    option = {
+        name = epoch_gbr.1.a
+        default_option = yes
+        custom_tooltip = epoch_gbr.1.a.tt
+        hidden_effect = { set_variable = epoch_gbr_path_cabinet }
+    }
+    option = {
+        name = epoch_gbr.1.b
+        custom_tooltip = epoch_gbr.1.b.tt
+        hidden_effect = { set_variable = epoch_gbr_path_crown }
+    }
+}
+
+# The historical date is a lower bound, not an assertion about the vanilla
+# ruler. The monthly pulse delivers a dossier on or after this date.
+epoch_gbr.2 = {
+    type = country_event
+    placement = root
+    title = epoch_gbr.2.t
+    desc = epoch_gbr.2.d
+    flavor = epoch_gbr.2.f
+    duration = 3
+    fire_only_once = yes
+    trigger = {
+        c:GBR ?= root
+        is_player = yes
+        game_date >= 1837.6.20
+        game_date < 1838.6.28
+        has_variable = epoch_gbr_path_cabinet
+        NOT = { has_variable = epoch_gbr_accession_seen }
+    }
+    immediate = { set_variable = epoch_gbr_accession_seen }
+    option = {
+        name = epoch_gbr.2.a
+        default_option = yes
+        custom_tooltip = epoch_gbr.archive.tt
+        hidden_effect = { set_variable = epoch_gbr_archive_requested }
+    }
+    option = {
+        name = epoch_gbr.2.b
+        custom_tooltip = epoch_gbr.record.tt
+        hidden_effect = { set_variable = epoch_gbr_record_only }
+    }
+}
+
+epoch_gbr.3 = {
+    type = country_event
+    placement = root
+    title = epoch_gbr.3.t
+    desc = epoch_gbr.3.d
+    flavor = epoch_gbr.3.f
+    duration = 3
+    fire_only_once = yes
+    trigger = {
+        c:GBR ?= root
+        is_player = yes
+        game_date >= 1837.6.20
+        game_date < 1838.6.28
+        has_variable = epoch_gbr_path_crown
+        NOT = { has_variable = epoch_gbr_path_cabinet }
+        NOT = { has_variable = epoch_gbr_accession_seen }
+    }
+    immediate = { set_variable = epoch_gbr_accession_seen }
+    option = {
+        name = epoch_gbr.3.a
+        default_option = yes
+        custom_tooltip = epoch_gbr.archive.tt
+        hidden_effect = { set_variable = epoch_gbr_archive_requested }
+    }
+    option = {
+        name = epoch_gbr.3.b
+        custom_tooltip = epoch_gbr.record.tt
+        hidden_effect = { set_variable = epoch_gbr_record_only }
+    }
+}
+
+epoch_gbr.4 = {
+    type = country_event
+    placement = root
+    title = epoch_gbr.4.t
+    desc = epoch_gbr.4.d
+    flavor = epoch_gbr.4.f
+    duration = 3
+    fire_only_once = yes
+    trigger = {
+        c:GBR ?= root
+        is_player = yes
+        game_date >= 1838.6.28
+        game_date < 1839.1.1
+        has_variable = epoch_gbr_accession_seen
+        has_variable = epoch_gbr_archive_requested
+        NOT = { has_variable = epoch_gbr_coronation_seen }
+    }
+    immediate = { set_variable = epoch_gbr_coronation_seen }
+    option = {
+        name = epoch_gbr.4.a
+        default_option = yes
+        custom_tooltip = epoch_gbr.finish.tt
+        hidden_effect = { set_variable = epoch_gbr_chapter_complete }
+    }
+}
+
+epoch_gbr.5 = {
+    type = country_event
+    placement = root
+    title = epoch_gbr.5.t
+    desc = epoch_gbr.5.d
+    flavor = epoch_gbr.5.f
+    duration = 3
+    fire_only_once = yes
+    trigger = {
+        c:GBR ?= root
+        is_player = yes
+        game_date >= 1838.6.28
+        game_date < 1839.1.1
+        has_variable = epoch_gbr_accession_seen
+        has_variable = epoch_gbr_record_only
+        NOT = { has_variable = epoch_gbr_archive_requested }
+        NOT = { has_variable = epoch_gbr_coronation_seen }
+    }
+    immediate = { set_variable = epoch_gbr_coronation_seen }
+    option = {
+        name = epoch_gbr.5.a
+        default_option = yes
+        custom_tooltip = epoch_gbr.finish.tt
+        hidden_effect = { set_variable = epoch_gbr_chapter_complete }
+    }
+}

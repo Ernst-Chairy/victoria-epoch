@@ -1,0 +1,13 @@
+{
+  "name": "Victoria Epoch — The Crown and the Cabinet (Preview)",
+  "id": "com.github.ernst-chairy.victoria-epoch",
+  "version": "0.1.0-alpha.1",
+  "game_id": "victoria3",
+  "supported_game_version": "1.15.3",
+  "short_description": "An experimental historical narrative for Great Britain, 1836–1838. Independent prototype; playtest required.",
+  "tags": ["Gameplay"],
+  "relationships": [],
+  "game_custom_data": {
+    "multiplayer_synchronized": true
+  }
+}
