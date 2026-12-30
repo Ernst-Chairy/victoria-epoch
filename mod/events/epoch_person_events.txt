@@ -1,0 +1,57 @@
+﻿namespace = epoch_person
+
+# Private, original historical role vignettes. They never change a historical outcome.
+# Only character interactions request them; no journal or ambient pulse fires them.
+epoch_person.1 = {
+    type = country_event
+    placement = root
+    title = epoch_person.1.t
+    desc = epoch_person.1.d
+    flavor = epoch_person.1.f
+    duration = 3
+    trigger = {
+        c:GBR ?= root
+        is_player = yes
+    }
+    option = {
+        name = epoch_person.1.a
+        default_option = yes
+        custom_tooltip = epoch_person.private_record_tt
+    }
+}
+
+epoch_person.2 = {
+    type = country_event
+    placement = root
+    title = epoch_person.2.t
+    desc = epoch_person.2.d
+    flavor = epoch_person.2.f
+    duration = 3
+    trigger = {
+        c:GBR ?= root
+        is_player = yes
+    }
+    option = {
+        name = epoch_person.2.a
+        default_option = yes
+        custom_tooltip = epoch_person.private_record_tt
+    }
+}
+
+epoch_person.3 = {
+    type = country_event
+    placement = root
+    title = epoch_person.3.t
+    desc = epoch_person.3.d
+    flavor = epoch_person.3.f
+    duration = 3
+    trigger = {
+        c:GBR ?= root
+        is_player = yes
+    }
+    option = {
+        name = epoch_person.3.a
+        default_option = yes
+        custom_tooltip = epoch_person.private_record_tt
+    }
+}

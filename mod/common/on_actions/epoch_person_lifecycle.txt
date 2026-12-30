@@ -1,0 +1,48 @@
+﻿# Maintain the identity independently from the old dossier journal.
+# A person losing office remains selected because office predicates are absent from this validity check.
+epoch_person_maintenance = {
+    trigger = {
+        c:GBR ?= root
+        has_variable = epoch_person_focus
+    }
+    effect = {
+        save_scope_as = epoch_person_country
+        if = {
+            limit = {
+                OR = {
+                    is_player = no
+                    NOT = {
+                        var:epoch_person_focus ?= {
+                            is_character_alive = yes
+                            is_historical = yes
+                            owner = scope:epoch_person_country
+                        }
+                    }
+                }
+            }
+            epoch_person_clear_focus = yes
+        }
+    }
+}
+# Death is also observed immediately where the engine still exposes the owner's scope.
+# The monthly maintenance independently covers missing or invalid character references.
+on_character_death = {
+    on_actions = { epoch_person_death_notice }
+}
+epoch_person_death_notice = {
+    trigger = { has_role = character_role_epoch_person_focus }
+    effect = {
+        owner ?= {
+            if = {
+                limit = {
+                    c:GBR ?= this
+                    has_variable = epoch_person_focus
+                    NOT = {
+                        var:epoch_person_focus ?= { is_character_alive = yes }
+                    }
+                }
+                epoch_person_clear_focus = yes
+            }
+        }
+    }
+}

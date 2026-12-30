@@ -149,14 +149,22 @@ class PrototypeTests(unittest.TestCase):
         metadata = json.loads((MOD/".metadata/metadata.json").read_text())
         self.assertEqual(metadata["game_id"],"victoria3")
         self.assertEqual(metadata["supported_game_version"],"1.15.3")
-        self.assertEqual(metadata["version"],"0.1.0-alpha.2")
+        self.assertEqual(metadata["version"],"0.1.0-alpha.3")
         self.assertEqual(set(str(p.relative_to(MOD)) for p in MOD.rglob("*") if p.is_file()),{
             ".metadata/metadata.json", ".metadata/thumbnail.png", "thumbnail.png","events/epoch_gbr_events.txt",
             "common/on_actions/epoch_gbr_pulse.txt", "common/journal_entries/epoch_gbr_journal.txt",
             "localization/english/epoch_gbr_journal_l_english.yml",
             "localization/simp_chinese/epoch_gbr_journal_l_simp_chinese.yml",
             "localization/english/epoch_gbr_l_english.yml",
-            "localization/simp_chinese/epoch_gbr_l_simp_chinese.yml"
+            "localization/simp_chinese/epoch_gbr_l_simp_chinese.yml",
+            "common/character_roles/epoch_person_focus.txt",
+            "common/character_interactions/epoch_person_interactions.txt",
+            "common/scripted_triggers/epoch_person_triggers.txt",
+            "common/scripted_effects/epoch_person_effects.txt",
+            "common/on_actions/epoch_person_lifecycle.txt",
+            "events/epoch_person_events.txt",
+            "localization/english/epoch_person_l_english.yml",
+            "localization/simp_chinese/epoch_person_l_simp_chinese.yml"
         })
     def test_events_and_localization(self):
         self.assertEqual(one(self.source,"namespace"),NS)
@@ -165,7 +173,7 @@ class PrototypeTests(unittest.TestCase):
         self.assertEqual(set(self.ids),set(self.events))
         self.assertEqual(len(self.ids),5)
         vanilla=one(self.pulses,"on_monthly_pulse_country")
-        self.assertEqual(vanilla,[("on_actions","=",[("epoch_gbr_history_pulse",None,None)])])
+        self.assertEqual(vanilla,[("on_actions","=",[("epoch_gbr_history_pulse",None,None),("epoch_person_maintenance",None,None)])])
         keys=set()
         for event in self.events.values():
             self.assertEqual(one(event,"type"),"country_event")

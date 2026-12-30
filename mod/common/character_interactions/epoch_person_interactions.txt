@@ -1,0 +1,157 @@
+﻿# Character panel actions. Scope: target character; scope:actor = initiating country.
+# They affect only the selected person's private record, never laws, government, economy or history.
+epoch_person_choose = {
+    icon = "gfx/interface/icons/character_role_icons/politician.dds"
+    show_requirements = yes
+    ai_chance = { value = 0 }
+    potential = {
+        owner = scope:actor
+        epoch_person_living_british = yes
+        is_in_exile_pool = no
+        NOT = { has_role = character_role_epoch_person_focus }
+    }
+    possible = {
+        owner = scope:actor
+        epoch_person_living_british = yes
+        is_in_exile_pool = no
+        NOT = { has_role = character_role_epoch_person_focus }
+    }
+    effect = {
+        if = {
+            limit = {
+                owner = scope:actor
+                epoch_person_living_british = yes
+                is_in_exile_pool = no
+                NOT = { has_role = character_role_epoch_person_focus }
+            }
+            epoch_person_bind_focus = yes
+            custom_tooltip = epoch_person_choose_tt
+        }
+    }
+}
+
+epoch_person_leave = {
+    icon = "gfx/interface/icons/character_role_icons/politician.dds"
+    show_requirements = yes
+    ai_chance = { value = 0 }
+    potential = {
+        owner = scope:actor
+        epoch_person_is_focused = yes
+    }
+    possible = {
+        owner = scope:actor
+        epoch_person_is_focused = yes
+    }
+    effect = {
+        if = {
+            limit = {
+                owner = scope:actor
+                epoch_person_is_focused = yes
+            }
+            owner ?= { epoch_person_clear_focus = yes }
+            custom_tooltip = epoch_person_leave_tt
+        }
+    }
+}
+
+epoch_person_crown_briefing = {
+    icon = "gfx/interface/icons/character_role_icons/politician.dds"
+    show_requirements = yes
+    ai_chance = { value = 0 }
+    potential = {
+        owner = scope:actor
+        epoch_person_is_focused = yes
+    }
+    possible = {
+        owner = scope:actor
+        epoch_person_is_focused = yes
+        custom_tooltip = {
+            text = epoch_person_crown_briefing_requirement
+            epoch_person_crown_authority = yes
+            NOT = { has_variable = epoch_person_crown_read }
+        }
+    }
+    effect = {
+        if = {
+            limit = {
+                owner = scope:actor
+                epoch_person_is_focused = yes
+                custom_tooltip = {
+                    text = epoch_person_crown_briefing_requirement
+                    epoch_person_crown_authority = yes
+                    NOT = { has_variable = epoch_person_crown_read }
+                }
+            }
+            set_variable = epoch_person_crown_read
+            owner ?= { trigger_event = { id = epoch_person.1 days = 0 popup = yes } }
+        }
+    }
+}
+
+epoch_person_government_memorandum = {
+    icon = "gfx/interface/icons/character_role_icons/politician.dds"
+    show_requirements = yes
+    ai_chance = { value = 0 }
+    potential = {
+        owner = scope:actor
+        epoch_person_is_focused = yes
+    }
+    possible = {
+        owner = scope:actor
+        epoch_person_is_focused = yes
+        custom_tooltip = {
+            text = epoch_person_government_memorandum_requirement
+            epoch_person_government_voice = yes
+            NOT = { has_variable = epoch_person_government_read }
+        }
+    }
+    effect = {
+        if = {
+            limit = {
+                owner = scope:actor
+                epoch_person_is_focused = yes
+                custom_tooltip = {
+                    text = epoch_person_government_memorandum_requirement
+                    epoch_person_government_voice = yes
+                    NOT = { has_variable = epoch_person_government_read }
+                }
+            }
+            set_variable = epoch_person_government_read
+            owner ?= { trigger_event = { id = epoch_person.2 days = 0 popup = yes } }
+        }
+    }
+}
+
+epoch_person_private_reflection = {
+    icon = "gfx/interface/icons/character_role_icons/politician.dds"
+    show_requirements = yes
+    ai_chance = { value = 0 }
+    potential = {
+        owner = scope:actor
+        epoch_person_is_focused = yes
+    }
+    possible = {
+        owner = scope:actor
+        epoch_person_is_focused = yes
+        custom_tooltip = {
+            text = epoch_person_private_reflection_requirement
+            epoch_person_private_status = yes
+            NOT = { has_variable = epoch_person_private_read }
+        }
+    }
+    effect = {
+        if = {
+            limit = {
+                owner = scope:actor
+                epoch_person_is_focused = yes
+                custom_tooltip = {
+                    text = epoch_person_private_reflection_requirement
+                    epoch_person_private_status = yes
+                    NOT = { has_variable = epoch_person_private_read }
+                }
+            }
+            set_variable = epoch_person_private_read
+            owner ?= { trigger_event = { id = epoch_person.3 days = 0 popup = yes } }
+        }
+    }
+}

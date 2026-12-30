@@ -1,0 +1,31 @@
+﻿# Character scope. Pilot Britain only; actual engine historical identity, not a name or date guess.
+epoch_person_living_british = {
+    is_historical = yes
+    is_character_alive = yes
+    owner ?= {
+        c:GBR ?= this
+        is_player = yes
+    }
+}
+epoch_person_is_focused = {
+    epoch_person_living_british = yes
+    has_role = character_role_epoch_person_focus
+    owner ?= {
+        var:epoch_person_focus ?= prev
+    }
+}
+# Office access is evaluated at the moment of action; not frozen at character selection.
+epoch_person_crown_authority = {
+    is_in_exile_pool = no
+    is_ruler_of_own_country = yes
+}
+epoch_person_government_voice = {
+    is_in_exile_pool = no
+    NOT = { is_ruler_of_own_country = yes }
+    is_interest_group_leader = yes
+    interest_group ?= { is_in_government = yes }
+}
+epoch_person_private_status = {
+    NOT = { epoch_person_crown_authority = yes }
+    NOT = { epoch_person_government_voice = yes }
+}
