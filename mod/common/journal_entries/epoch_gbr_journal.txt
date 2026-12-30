@@ -1,7 +1,12 @@
 ﻿# 1.15 outcome schema. Pure reading companion to the existing country events.
 # No event is fired from here; no game state is changed by this entry.
 je_epoch_gbr_crown_and_cabinet = {
+    # 1.15.3 runtime requires a group and an activation-description trigger.
+    group = je_group_historical_content
     context = country
+    activation_description = {
+        always = yes
+    }
     is_shown_when_inactive = {
         c:GBR ?= root
         is_player = yes
