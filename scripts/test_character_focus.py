@@ -30,6 +30,7 @@ class Person:
     historical: bool = True
     alive: bool = True
     exile: bool = False
+    void: bool = False
     sovereign: bool = False
     leader: bool = False
     interest_group: Group | None = None
@@ -63,7 +64,7 @@ def resolve(key, c):
 
 def predicate(block,c):
     attrs={"is_historical":"historical","is_character_alive":"alive","is_in_exile_pool":"exile",
-           "is_ruler_of_own_country":"sovereign","is_interest_group_leader":"leader",
+           "is_in_void":"void","is_ruler_of_own_country":"sovereign","is_interest_group_leader":"leader",
            "is_in_government":"in_government","is_player":"player"}
     for k,op,v in block:
         if k in attrs:
@@ -152,7 +153,7 @@ class FocusTest(unittest.TestCase):
         self.assertEqual(one(obj,"priority"),"1")
     def test_only_living_historical_owned_person(self):
         for p,actor in [(Person("generated",self.gb,historical=False),self.gb),(Person("dead",self.gb,alive=False),self.gb),
-            (Person("exile",self.gb,exile=True),self.gb),(Person("foreign",Country("FRA")),self.gb),(self.crown,Country("FRA")),
+            (Person("exile",self.gb,exile=True),self.gb),(Person("inactive",self.gb,void=True),self.gb),(Person("unowned",None),self.gb),(Person("foreign",Country("FRA")),self.gb),(self.crown,Country("FRA")),
             (Person("AI",Country("GBR",False)),Country("GBR",False))]:
             self.assertFalse(available(CHOOSE,p,actor));interact(CHOOSE,p,actor,forced=True);self.assertNotIn(MARKER,p.roles)
         self.assertNotIn(FOCUS,self.gb.variables)
