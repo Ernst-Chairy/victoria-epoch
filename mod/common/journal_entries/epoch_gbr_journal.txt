@@ -1,0 +1,76 @@
+# 1.15 outcome schema. Pure reading companion to the existing country events.
+# No event is fired from here; no game state is changed by this entry.
+je_epoch_gbr_crown_and_cabinet = {
+    context = country
+    is_shown_when_inactive = {
+        c:GBR ?= root
+        is_player = yes
+        game_date >= 1836.1.1
+        game_date < 1839.1.1
+        NOT = { has_variable = epoch_gbr_chapter_complete }
+        OR = {
+            game_date < 1837.6.20
+            has_variable = epoch_gbr_intro_seen
+        }
+    }
+    possible = {
+        c:GBR ?= root
+        is_player = yes
+    }
+    can_deactivate = yes
+    transferable = no
+    can_revolution_inherit = no
+    reason = je_epoch_gbr_crown_and_cabinet_reason
+    status_desc = {
+        first_valid = {
+            triggered_desc = {
+                desc = je_epoch_gbr_status_final_open
+                trigger = { has_variable = epoch_gbr_coronation_seen }
+            }
+            triggered_desc = {
+                desc = je_epoch_gbr_status_archive
+                trigger = { has_variable = epoch_gbr_archive_requested }
+            }
+            triggered_desc = {
+                desc = je_epoch_gbr_status_record
+                trigger = { has_variable = epoch_gbr_record_only }
+            }
+            triggered_desc = {
+                desc = je_epoch_gbr_status_accession_open
+                trigger = { has_variable = epoch_gbr_accession_seen }
+            }
+            triggered_desc = {
+                desc = je_epoch_gbr_status_cabinet
+                trigger = { has_variable = epoch_gbr_path_cabinet }
+            }
+            triggered_desc = {
+                desc = je_epoch_gbr_status_crown
+                trigger = { has_variable = epoch_gbr_path_crown }
+            }
+            triggered_desc = {
+                desc = je_epoch_gbr_status_intro_open
+                trigger = { has_variable = epoch_gbr_intro_seen }
+            }
+            desc = je_epoch_gbr_status_pending
+        }
+    }
+    outcome = {
+        header = je_epoch_gbr_completion_header
+        effect_header = je_epoch_gbr_completion_effect
+        conclusion_desc = je_epoch_gbr_completed
+        color = "gold_positive"
+        trigger = { has_variable = epoch_gbr_chapter_complete }
+        effect = {}
+    }
+    outcome = {
+        header = je_epoch_gbr_expired_header
+        effect_header = je_epoch_gbr_expired_effect
+        conclusion_desc = je_epoch_gbr_expired
+        color = "blue_negative"
+        trigger = {
+            game_date >= 1839.1.1
+            NOT = { has_variable = epoch_gbr_chapter_complete }
+        }
+        effect = {}
+    }
+}

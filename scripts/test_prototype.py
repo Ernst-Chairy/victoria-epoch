@@ -83,6 +83,8 @@ def passes(trigger, country, player, when, flags):
             ok = value in flags
         elif key == "NOT" and op == "=":
             ok = not passes(value,country,player,when,flags)
+        elif key == "OR" and op == "=":
+            ok = any(passes([clause],country,player,when,flags) for clause in value)
         else:
             raise AssertionError(f"Not in verified subset: {key} {op} {value}")
         if not ok:
@@ -123,10 +125,12 @@ class PrototypeTests(unittest.TestCase):
         metadata = json.loads((MOD/".metadata/metadata.json").read_text())
         self.assertEqual(metadata["game_id"],"victoria3")
         self.assertEqual(metadata["supported_game_version"],"1.15.3")
-        self.assertEqual(metadata["version"],"0.1.0-alpha.1")
+        self.assertEqual(metadata["version"],"0.1.0-alpha.2")
         self.assertEqual(set(str(p.relative_to(MOD)) for p in MOD.rglob("*") if p.is_file()),{
             ".metadata/metadata.json","events/epoch_gbr_events.txt",
-            "common/on_actions/epoch_gbr_pulse.txt",
+            "common/on_actions/epoch_gbr_pulse.txt", "common/journal_entries/epoch_gbr_journal.txt",
+            "localization/english/epoch_gbr_journal_l_english.yml",
+            "localization/simp_chinese/epoch_gbr_journal_l_simp_chinese.yml",
             "localization/english/epoch_gbr_l_english.yml",
             "localization/simp_chinese/epoch_gbr_l_simp_chinese.yml"
         })
@@ -167,6 +171,95 @@ class PrototypeTests(unittest.TestCase):
                 found[k]=json.loads(v)
                 self.assertTrue(found[k])
             self.assertEqual(keys,set(found))
+    def journal(self):
+        source = parse(MOD/"common/journal_entries/epoch_gbr_journal.txt")
+        return one(source,"je_epoch_gbr_crown_and_cabinet")
+    def journal_active_candidate(self,date,flags,country="GBR",player=True):
+        j=self.journal()
+        args=(country,player,game_date(date),flags)
+        return all(passes(one(j,k),*args) for k in ("is_shown_when_inactive","possible"))
+    def journal_status(self,date,flags):
+        block=one(one(self.journal(),"status_desc"),"first_valid")
+        for key,op,value in block:
+            if key=="desc": return value
+            assert key=="triggered_desc"
+            if passes(one(value,"trigger"),"GBR",True,game_date(date),flags):
+                return one(value,"desc")
+        self.fail("No fallback")
+    def journal_outcome(self,date,flags):
+        for outcome in values(self.journal(),"outcome"):
+            if passes(one(outcome,"trigger"),"GBR",True,game_date(date),flags):
+                return one(outcome,"conclusion_desc")
+        return None
+    def test_journal_contract_and_localisation(self):
+        j=self.journal()
+        self.assertEqual(one(j,"context"),"country")
+        self.assertEqual(one(j,"can_deactivate"),"yes")
+        self.assertEqual(one(j,"transferable"),"no")
+        self.assertEqual(one(j,"can_revolution_inherit"),"no")
+        self.assertEqual(set(k for k,_,_ in j),{"context","is_shown_when_inactive","possible","can_deactivate","transferable","can_revolution_inherit","reason","status_desc","outcome"})
+        keys={"je_epoch_gbr_crown_and_cabinet",one(j,"reason")}
+        for key,_,value in one(one(j,"status_desc"),"first_valid"):
+            keys.add(value if key=="desc" else one(value,"desc"))
+        outcomes=values(j,"outcome")
+        self.assertEqual(len(outcomes),2)
+        for o in outcomes:
+            self.assertEqual(one(o,"effect"),[]) # reading only; no state writes or extra event
+            self.assertEqual(set(k for k,_,_ in o),{"header","effect_header","conclusion_desc","color","trigger","effect"})
+            keys.update(one(o,k) for k in ("header","effect_header","conclusion_desc"))
+        for lang in ("english","simp_chinese"):
+            raw=(MOD/f"localization/{lang}/epoch_gbr_journal_l_{lang}.yml").read_bytes()
+            self.assertTrue(raw.startswith(b"\xef\xbb\xbf"))
+            lines=raw.decode("utf-8-sig").splitlines()
+            self.assertEqual(lines[0],"l_"+lang+":")
+            found={}
+            for line in lines[1:]:
+                m=re.fullmatch(r' ([a-zA-Z0-9_.]+):0 (".*")',line)
+                self.assertIsNotNone(m,line)
+                k,v=m.groups();self.assertNotIn(k,found);found[k]=json.loads(v)
+                self.assertTrue(found[k])
+            self.assertEqual(keys,set(found))
+    def test_journal_four_paths_matches_actual_event_flags(self):
+        for first in (0,1):
+            for second in (0,1):
+                flags=set()
+                self.assertTrue(self.journal_active_candidate("1836.1.1",flags))
+                self.assertEqual(self.journal_status("1836.1.1",flags),"je_epoch_gbr_status_pending")
+                self.apply_immediate("epoch_gbr.1",flags)
+                self.assertEqual(self.journal_status("1836.2.1",flags),"je_epoch_gbr_status_intro_open")
+                self.apply_choice("epoch_gbr.1",first,flags)
+                self.assertEqual(self.journal_status("1836.2.1",flags),["je_epoch_gbr_status_cabinet","je_epoch_gbr_status_crown"][first])
+                accession=f"epoch_gbr.{2+first}"
+                self.apply_immediate(accession,flags)
+                self.assertEqual(self.journal_status("1837.6.20",flags),"je_epoch_gbr_status_accession_open")
+                self.apply_choice(accession,second,flags)
+                self.assertEqual(self.journal_status("1837.6.20",flags),["je_epoch_gbr_status_archive","je_epoch_gbr_status_record"][second])
+                self.assertTrue(self.journal_active_candidate("1838.6.28",flags))
+                self.assertIsNone(self.journal_outcome("1838.6.28",flags))
+                final=f"epoch_gbr.{4+second}"
+                self.apply_immediate(final,flags)
+                self.assertEqual(self.journal_status("1838.6.28",flags),"je_epoch_gbr_status_final_open")
+                self.apply_choice(final,0,flags)
+                self.assertEqual(self.journal_outcome("1838.6.28",flags),"je_epoch_gbr_completed")
+                self.assertFalse(self.journal_active_candidate("1838.6.28",flags))
+                self.assertEqual(self.journal_outcome("1839.1.1",flags),"je_epoch_gbr_completed")
+    def apply_immediate(self,id,flags):
+        apply_effects(one(self.events[id],"immediate"),flags)
+    def apply_choice(self,id,index,flags):
+        apply_effects(values(self.events[id],"option")[index],flags)
+    def test_journal_identity_windows_and_expiry(self):
+        empty=set()
+        for country,player in (("FRA",True),("GBR",False)):
+            self.assertFalse(self.journal_active_candidate("1836.1.1",empty,country,player))
+        for date in ("1835.12.31","1837.6.20","1839.1.1"):
+            self.assertFalse(self.journal_active_candidate(date,empty))
+        self.assertIsNone(self.journal_outcome("1838.12.31",empty))
+        self.assertEqual(self.journal_outcome("1839.1.1",empty),"je_epoch_gbr_expired")
+        # Existing partial Alpha.1 flags may inform a candidate journal, but
+        # actual cross-version save compatibility is unverified.
+        self.assertTrue(self.journal_active_candidate("1838.1.1",{"epoch_gbr_intro_seen"}))
+        self.assertFalse(self.journal_active_candidate("1838.1.1",{"epoch_gbr_intro_seen","epoch_gbr_chapter_complete"}))
+
     def test_all_four_reading_paths_and_reload(self):
         for first in (0,1):
             for second in (0,1):
