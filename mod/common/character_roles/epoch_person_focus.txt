@@ -4,5 +4,4 @@ character_role_epoch_person_focus = {
     priority = 1
     auto_assigned = no
     spawn_characters_to_pool = no
-    should_use_title_in_name = no
 }
