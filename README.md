@@ -54,11 +54,13 @@
 | 项目愿景与设计原则 | ✓ 已形成初始设计文档 |
 | 本地空 Mod 启动环境 | ✓ 制作人已报告空 Mod 启动测试成功；未验证正式游戏脚本 |
 | 1789–1939 历史图谱 | ✓ [网页已发布](https://epoch.light-year.space/) |
-| 1836–1838 英国历史档案候选版 | ◇ 0.1.0-alpha.1：已编写事件和中英本地化，静态检查通过，尚未实机验证 |
+| 1836–1838 英国历史档案候选版 | ◇ 0.1.0-alpha.2：五份事件定义、四条阅读路径、独立日志跟踪与中英本地化；静态检查通过，尚未实机验证 |
 | 角色实际权限和历史节点强制机制 | ◇ 预研中 |
 | 可玩历史场景与正式 Mod 发布 | ◇ 尚未实现 |
 
-第一版候选分支已从空 Mod 进入真实脚本阶段：五个独立历史事件、四条阅读选择路径与中文/英文本地化。尚未完成 1.15.3 实机运行，因此不是已验证可玩的正式版本。详见 [王冠与内阁 · Alpha 预览](docs/PROTOTYPE_ALPHA.md)。
+main 已进入真实脚本阶段：0.1.0-alpha.1 保留五个事件、四条阅读选择路径；最新 alpha.2 添加独立王冠与内阁日志，随原有选择更新阅读状态。尚未完成 1.15.3 实机运行，因此不是已验证可玩的正式版本。
+
+**安装预览版：** 查看 [Actions 的 Prototype static checks](https://github.com/Ernst-Chairy/victoria-epoch/actions/workflows/prototype-check.yml) 取得对应版本预览 ZIP（或只运行本仓库的静态检查与打包脚本），不要安装整个仓库。若要验证原始 alpha.1，仍可用[该次已保存的构建](https://github.com/Ernst-Chairy/victoria-epoch/actions/runs/52494815089)。详见 [Alpha.1](docs/PROTOTYPE_ALPHA.md) 与 [Alpha.2 · 历史档案日志](docs/PROTOTYPE_ALPHA2.md)。
 
 ## 🗺️ 项目手记 · Project notes
 
