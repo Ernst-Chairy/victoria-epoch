@@ -12,7 +12,7 @@
 
 | 机制 | Alpha.3 行为 |
 | --- | --- |
-| 选择人物 | 英国玩家可在真实、在世、归属英国且不在流亡池的历史人物菜单选择「以此历史人物为视角」。引擎 `is_historical` 判定，不凭姓名或虚构 ID。 |
+| 选择人物 | 英国玩家可在真实、在世、归属英国且不在流亡池或未激活池的历史人物菜单选择「以此历史人物为视角」。引擎 `is_historical` 判定，不凭姓名或虚构 ID。 |
 | 身份存续 | 国家的 `epoch_person_focus` 记录人物句柄，人物自身持有一个无原型、无属性奖励、无自动生成、低优先级身份标记。它不是新官职或主头衔。 |
 | 换人 | 由玩家显式选择另一个人物或离开；移除旧人的本 Mod 标记，不移除原版角色。 |
 | 职位变化 | 当人物失去君主或政府内集团领导者身份时，原人物仍被选择，原职位特有的操作不再可用。玩家可以继续作为私人个体，也可以主动切换。 |
@@ -28,6 +28,15 @@
 - 目标版本 [1.15.3 triggers.log](https://github.com/Victoria-3-Modding-Co-op/Modding-Digests/blob/d77a1c02e69ce377d9d2a613118f5b29c266a165/1.15.3/docs/triggers.log) 核实 `is_historical`、`is_character_alive`、`is_ruler_of_own_country`、`is_interest_group_leader`、`is_in_government`、`is_in_exile_pool`；同版 [effects.log](https://github.com/Victoria-3-Modding-Co-op/Modding-Digests/blob/d77a1c02e69ce377d9d2a613118f5b29c266a165/1.15.3/docs/effects.log) 核实作用域变量、角色增删、事件触发和空值保护所需接口。
 - [1.15.0 character_roles.md](https://github.com/Victoria-3-Modding-Co-op/Modding-Digests/blob/d77a1c02e69ce377d9d2a613118f5b29c266a165/1.15.0/types/character_roles.md) 证明可由脚本控制无原型角色、禁止自动生成、优先级仅影响主称号的选择。实际 1.15.3 界面和人物交互加载仍待测试。同期参考 Mod 也使用人物交互 target/actor 与角色处理，本版自行撰写所有脚本及中英文本，不转载参考包、代码或素材，也不依赖其安装。
 - 历史背景：[英国政府 Melbourne 首相传记](https://www.gov.uk/government/history/past-prime-ministers/william-lamb-2nd-viscount-melbourne)、[首相制度史](https://history.blog.gov.uk/2012/01/01/the-institution-of-prime-minister/) 与 [英国议会关于王室特权的研究](https://researchbriefings.files.parliament.uk/documents/CBP-9877/CBP-9877.pdf)。1834–1835 的转变是人物与制度关系的锚点，三个私人情景不是史料引文，不假称历史人物曾说过或执行这些虚构行为。
+
+## 原版文件复核（2026-12-30）
+
+制作人提供了其已安装版本的原版脚本只读副本，包括 426 份脚本/说明。此次仅核对接口及历史身份标识，不分发或转载原版内容。
+
+- 原版人物互动的文件说明确认互动以被选人物为当前作用域、发起国家储存在 actor。原版多处采用空值安全归属比较，并排除不在可交互世界中的人物。Alpha.3 据此将所有 actor 比较改为安全比较、把不在不可交互池的条件加入**初次选择**及执行前复核；不改变失去官职时的身份延续。新增空归属、未激活人物的拒绝路径回归。
+- 原版角色说明确认无原型标记角色、低优先级及不自动分配/生成可行；原版人物互动中有角色替换实例。月度国家回调与人物死亡回调的作用域分别为国家、人物。实际应用时保留 Alpha.3 的每月兜底，不覆盖原版回调。
+- 英国真实人物模板键已核验：威廉四世 gbr_william_hanover_template，维多利亚 gbr_queen_victoria_template，墨尔本（William Lamb）GBR_william_lamb，罗伯特·皮尔 GBR_robert_peel。四者均标记历史人物，前两位原版设有君主/继承人身份，后两位是利益集团领袖模板。**模板不等于已验证的开局实例或实际首相任职机制**；下一阶段据历史任期与角色真实对象核对，不设置随机首相。身份选择仍面向真实历史人物，不将这四人硬编码为唯一可选对象。
+- 原版国家议程组和 1.15 的多结局日志结构已确认；本版不新增日志。不得公开上传原版整文件、私人压缩包、存档或引用原版文案。
 
 ## 安装、复验与回退
 

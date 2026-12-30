@@ -5,23 +5,26 @@ epoch_person_choose = {
     show_requirements = yes
     ai_chance = { value = 0 }
     potential = {
-        owner = scope:actor
+        owner ?= scope:actor
         epoch_person_living_british = yes
         is_in_exile_pool = no
+        is_in_void = no
         NOT = { has_role = character_role_epoch_person_focus }
     }
     possible = {
-        owner = scope:actor
+        owner ?= scope:actor
         epoch_person_living_british = yes
         is_in_exile_pool = no
+        is_in_void = no
         NOT = { has_role = character_role_epoch_person_focus }
     }
     effect = {
         if = {
             limit = {
-                owner = scope:actor
+                owner ?= scope:actor
                 epoch_person_living_british = yes
                 is_in_exile_pool = no
+                is_in_void = no
                 NOT = { has_role = character_role_epoch_person_focus }
             }
             epoch_person_bind_focus = yes
@@ -35,17 +38,17 @@ epoch_person_leave = {
     show_requirements = yes
     ai_chance = { value = 0 }
     potential = {
-        owner = scope:actor
+        owner ?= scope:actor
         epoch_person_is_focused = yes
     }
     possible = {
-        owner = scope:actor
+        owner ?= scope:actor
         epoch_person_is_focused = yes
     }
     effect = {
         if = {
             limit = {
-                owner = scope:actor
+                owner ?= scope:actor
                 epoch_person_is_focused = yes
             }
             owner ?= { epoch_person_clear_focus = yes }
@@ -59,11 +62,11 @@ epoch_person_crown_briefing = {
     show_requirements = yes
     ai_chance = { value = 0 }
     potential = {
-        owner = scope:actor
+        owner ?= scope:actor
         epoch_person_is_focused = yes
     }
     possible = {
-        owner = scope:actor
+        owner ?= scope:actor
         epoch_person_is_focused = yes
         custom_tooltip = {
             text = epoch_person_crown_briefing_requirement
@@ -74,7 +77,7 @@ epoch_person_crown_briefing = {
     effect = {
         if = {
             limit = {
-                owner = scope:actor
+                owner ?= scope:actor
                 epoch_person_is_focused = yes
                 custom_tooltip = {
                     text = epoch_person_crown_briefing_requirement
@@ -93,11 +96,11 @@ epoch_person_government_memorandum = {
     show_requirements = yes
     ai_chance = { value = 0 }
     potential = {
-        owner = scope:actor
+        owner ?= scope:actor
         epoch_person_is_focused = yes
     }
     possible = {
-        owner = scope:actor
+        owner ?= scope:actor
         epoch_person_is_focused = yes
         custom_tooltip = {
             text = epoch_person_government_memorandum_requirement
@@ -108,7 +111,7 @@ epoch_person_government_memorandum = {
     effect = {
         if = {
             limit = {
-                owner = scope:actor
+                owner ?= scope:actor
                 epoch_person_is_focused = yes
                 custom_tooltip = {
                     text = epoch_person_government_memorandum_requirement
@@ -127,11 +130,11 @@ epoch_person_private_reflection = {
     show_requirements = yes
     ai_chance = { value = 0 }
     potential = {
-        owner = scope:actor
+        owner ?= scope:actor
         epoch_person_is_focused = yes
     }
     possible = {
-        owner = scope:actor
+        owner ?= scope:actor
         epoch_person_is_focused = yes
         custom_tooltip = {
             text = epoch_person_private_reflection_requirement
@@ -142,7 +145,7 @@ epoch_person_private_reflection = {
     effect = {
         if = {
             limit = {
-                owner = scope:actor
+                owner ?= scope:actor
                 epoch_person_is_focused = yes
                 custom_tooltip = {
                     text = epoch_person_private_reflection_requirement
